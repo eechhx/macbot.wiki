@@ -1,0 +1,1 @@
+Welcome to the MacBot Wiki! This will be a WIP.
