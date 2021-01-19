@@ -1,4 +1,3 @@
-# Mapping
 Mapping in both simulation and physically. There are different configurations for both scenarios. Mapping done with [gmapping](http://wiki.ros.org/gmapping). Mapping with [Google's cartographer](http://wiki.ros.org/cartographer) system is still a TODO and a future tentative implementation. 
 
 ![macbot_gmap](images/mbot_gmap.png)
