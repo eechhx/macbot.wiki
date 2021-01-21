@@ -28,4 +28,30 @@ Then in the second tab, launch the amcl node:
 roslaunch macbot_navigation amcl.launch map_arg:=map_name
 ```
 
+If we want to include localization, we'll launch the following command. Make sure to pass in the map argument:
+
+```
+roslaunch macbot_navigation localization.launch map_arg:=map_name
+```
+
 On RViz, go ahead and publish a *2D nav goal*. Sometimes the robot may get stuck navigating a corner. Publish another 2D nav goal to adjust the robot's position.
+
+## Physical (move_base)
+
+Next, we'll launch our differential drive node:
+
+```
+roslaunch macbot_physical diff_drive.launch
+```
+
+First, we'll launch our LiDAR sensor. Make sure we pass `true` for our publish TF argument. This will let the [laser_scan_matcher](http://wiki.ros.org/laser_scan_matcher) node publish the TF link between `odom` and `base_link`. 
+
+```
+roslaunch macbot_sensors lidar.launch pub_tf:=true
+```
+
+Our AMCL node:
+
+```
+roslaunch macbot_navigation amcl_macbot.launch
+```
