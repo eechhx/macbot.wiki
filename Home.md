@@ -5,6 +5,13 @@
 Documentation migration is currently a WIP. Refer to below or sidebar for pages.
 
 ***
+## SSH
+When SSHing into the MacBot Jetson, make sure to use the `-X` flag. This is to ensure local X server displays UI changes. Commands are sent via encrypted SSH from remote to local and can be displayed.
+
+```
+ssh -X macbot@192.168.1.XX
+```
+
 ## Main Content
 Navigation
 * [[Mapping|mapping]]
