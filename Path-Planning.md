@@ -43,13 +43,17 @@ On RViz, go ahead and publish a *2D nav goal*. Sometimes the robot may get stuck
 
 ## Physical (move_base)
 
-Next, we'll launch our differential drive node:
+Getting autnomous path planning navigation to work on the MacBot is a bit more trickier, due to our lack of accurate odometry. We'll be using the [laser_scan_matcher](http://wiki.ros.org/laser_scan_matcher) to get `geometry_msgs/PoseStamped` data and convert it to `nav_msgs/Odometry`. The `rqt_graph` can be seen below to gain a better understanding of how all the nodes are set up.
+
+![rqt_graph](images/rqt_graph.png)
+
+First, we'll launch our differential drive node:
 
 ```
 roslaunch macbot_physical diff_drive.launch
 ```
 
-First, we'll launch our LiDAR sensor. Make sure we pass `true` for our publish TF argument. This will let the [laser_scan_matcher](http://wiki.ros.org/laser_scan_matcher) node publish the TF link between `odom` and `base_link`. 
+Next, we'll launch our LiDAR sensor. Make sure we pass `true` for our publish TF argument. This will let the [laser_scan_matcher](http://wiki.ros.org/laser_scan_matcher) node publish the TF link between `odom` and `base_link`. 
 
 ```
 roslaunch macbot_sensors lidar.launch pub_tf:=true
