@@ -7,15 +7,15 @@ Documentation migration is currently a WIP. Below you'll find some general infor
 ## Main Content
 General Information
 * [[Connecting to WiFi|connecting-to-wifi]]
-* [Distributed ROS & SSH](##-Distributed-ROS-&-SSH)
-* [Transform (TF) Tree Setup](##-Transform-(TF)-Tree-Setup)
+* [Distributed ROS & SSH](#Distributed-ROS-and-SSH)
+* [Transform (TF) Tree Setup](#Transform-TF-Tree-Setup)
 
 Mapping and Navigation
 * [[Mapping|mapping]]
 * [[Path Planning|path-planning]]
 
 
-## Distributed ROS & SSH
+## Distributed ROS and SSH
 We'll be working with ROS as a distributed system. This means the MacBot's Jetson Nano be the `master` and will be running `roscore`. When SSHing into the MacBot Jetson, make sure to use the `-X` flag. This will enable X11 forwarding. This will allow us to bypass file permissions on the remote host (for the user's X authorization database). Commands are sent via encrypted SSH from remote to local and can be displayed. This will be very important for when we need to publish 2D pose estimates and navigation goals on RViz. 
 
 ```
