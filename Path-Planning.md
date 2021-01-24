@@ -1,5 +1,10 @@
 Using the [move_base](http://wiki.ros.org/move_base) package from the ROS navigation stack. Will be using *global_planner* as our Global Planner. Files currently configured so that we will be using Dijkstra's alogrithm for our global path planning. Local planner will be using *dwa_local_planner*, or the Dynamic Window Approach algorithm. Configuration files are not fully optimized and there is room for improvement.
 
+Tuning navigation parameters can be confusing or challenging especially because there's so many different parameters. Helpful guides are listed below for further reading.
+
+* [ROS.org - Basic Navigation Tuning Guide](http://wiki.ros.org/navigation/Tutorials/Navigation%20Tuning%20Guide)
+* [Kaiyu Zhang - ROS Navigation Tuning Guide](https://arxiv.org/pdf/1706.09068.pdf)
+
 <blockquote>
 
 ```
@@ -50,7 +55,13 @@ First, we'll launch our LiDAR sensor. Make sure we pass `true` for our publish T
 roslaunch macbot_sensors lidar.launch pub_tf:=true
 ```
 
-Our AMCL node:
+Then let's launch `pose_odom.py`, which converts the `geometry_msgs/PoseStamped` we get from `laser_scan_matcher` to `nav_msgs/Odometry`, essentially giving us some odometry data to work with. Note that this isn't super highly accurate, but it works surprisingly well for our simple use cases.
+
+```
+rosrun macbot_sensors pose_odom.py
+```
+
+Finally let's run our `move_base` and `amcl` node for path planning.
 
 ```
 roslaunch macbot_navigation amcl_macbot.launch

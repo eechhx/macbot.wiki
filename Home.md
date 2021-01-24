@@ -7,6 +7,8 @@ Documentation migration is currently a WIP. Below you'll find some general infor
 ## Main Content
 General Information
 * [[Connecting to WiFi|connecting-to-wifi]]
+* [Distributed ROS & SSH](##-Distributed-ROS-&-SSH)
+* [Transform (TF) Tree Setup](##-Transform-(TF)-Tree-Setup)
 
 Mapping and Navigation
 * [[Mapping|mapping]]
@@ -18,6 +20,12 @@ We'll be working with ROS as a distributed system. This means the MacBot's Jetso
 
 ```
 ssh -X macbot@192.168.1.XX
+```
+
+A reminder to properly source your workspace:
+
+```
+. ~/catkin_ws/devel/setup.bash
 ```
 
 To set up distributed ROS across multiple machines, we'll need to have one master. All of the nodes on our distributed system must be configured to use the same master device. The quickest way to get this started is exporting the configuration in our `.bashrc`. Replace the `XX` and `YY` IP address with whatever values you have.
